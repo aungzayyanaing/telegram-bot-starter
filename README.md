@@ -25,7 +25,7 @@ Get your own Telegram user ID from [@userinfobot](https://t.me/userinfobot) and 
 | --- | --- | --- |
 | `/start` | Anyone | Replies: "Hello &lt;your first name&gt;! I am a bot built with the Telegram Bot Starter template. Try /help to see what I can do." |
 | `/help` | Anyone | Lists the available commands. |
-| `/feedback` | Anyone | Starts a two-step conversation: the bot asks for your feedback, then forwards your next message to the admin if ADMIN_ID is set; otherwise it replies that your feedback has been recorded. |
+| `/feedback` | Anyone | Starts a two-step conversation: the bot asks for your feedback, then forwards your next plain-text message to the admin if `ADMIN_ID` is set; otherwise it replies that your feedback has been recorded. There is no timeout: the conversation stays open until you send plain text or `/cancel`, so non-text messages and other commands do not end it. |
 | `/cancel` | Anyone, during `/feedback` | Ends the feedback conversation. |
 | `/broadcast <message>` | Admin only | Demo only: it does not send to any users. It replies "Broadcast ready to send to all users:" followed by the message. Without a message it replies "Usage: /broadcast &lt;message&gt;", and a non-admin gets "Sorry, only the admin can use /broadcast." |
 | Any other text | Anyone | Echoes the message back as "You said: &lt;your message&gt;". Text during `/feedback` is taken as feedback instead; unrecognized commands such as `/unknown` get no reply. |
@@ -34,12 +34,12 @@ Get your own Telegram user ID from [@userinfobot](https://t.me/userinfobot) and 
 
 | Setting | Required | What it is |
 | --- | --- | --- |
-| `BOT_TOKEN` | Yes | The token from @BotFather. If it is missing, the bot exits with: "BOT_TOKEN is missing. Copy .env.example to .env and fill it in." |
-| `ADMIN_ID` | No | Your numeric Telegram user ID, from @userinfobot. It is used for `/broadcast` and for receiving forwarded feedback. The default in `.env.example` is `0`, which means no admin is set. A non-numeric value stops the bot at startup with an error message. |
+| `BOT_TOKEN` | Yes | The token from @BotFather. If it is missing, the bot exits with: "BOT_TOKEN is missing. Copy .env.example to .env and set BOT_TOKEN." |
+| `ADMIN_ID` | No | Your numeric Telegram user ID, from @userinfobot. It is used for `/broadcast` and for receiving `/feedback`. If you leave it as `0`, no one can use `/broadcast` and feedback is not forwarded. A non-numeric value stops the bot with an error message. |
 
 ## How feedback and broadcast work
 
-- Feedback: if `ADMIN_ID` is set, the bot forwards the message to the admin as "New feedback from &lt;name&gt;:" followed by the message, and replies "Thanks! Your feedback has been sent." If no admin is set, or forwarding fails, it replies "Thanks! Your feedback has been recorded."
+- Feedback: if `ADMIN_ID` is set, the bot forwards the message to the admin as "New feedback from &lt;name&gt; (&lt;id&gt;):" followed by your text, and replies "Thanks! Your feedback has been sent." If `ADMIN_ID` is not set, or forwarding fails, it replies "Thanks! Your feedback has been recorded." instead, and nothing is stored.
 - Broadcast is a demo: there is no stored list of users, so it sends nothing to anyone; it only confirms the message as ready to send.
 - The bot runs with long polling (`run_polling()` in `bot.py`); there is no webhook setup.
 
