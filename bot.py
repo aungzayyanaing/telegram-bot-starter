@@ -56,7 +56,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         "Available commands:\n"
         "/start - Say hello\n"
         "/help - Show this help\n"
-        "/feedback - Send feedback to the admin\n"
+        "/feedback - Send feedback to the admin if one is configured\n"
         "/broadcast <message> - Admin only: send a message to all users (demo: replies to you)"
     )
 
