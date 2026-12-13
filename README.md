@@ -28,7 +28,7 @@ Get your own Telegram user ID from [@userinfobot](https://t.me/userinfobot) and 
 | `/feedback` | Anyone | Starts a two-step conversation: the bot asks for your feedback, then forwards your next message to the admin if ADMIN_ID is set; otherwise it replies that your feedback has been recorded. |
 | `/cancel` | Anyone, during `/feedback` | Ends the feedback conversation. |
 | `/broadcast <message>` | Admin only | Demo only: it does not send to any users. It replies "Broadcast ready to send to all users:" followed by the message. Without a message it replies "Usage: /broadcast &lt;message&gt;", and a non-admin gets "Sorry, only the admin can use /broadcast." |
-| Any other text | Anyone | Echoes the message back as "You said: &lt;your message&gt;". |
+| Any other text | Anyone | Echoes the message back as "You said: &lt;your message&gt;". Text during `/feedback` is taken as feedback instead; unrecognized commands such as `/unknown` get no reply. |
 
 ## Configuration
 
