@@ -12,10 +12,13 @@ A clean, minimal starter template for building Telegram bots with Python and [py
 
 ## Quick start
 
+You need Python 3.8 or newer: the pinned `python-telegram-bot` 21.6 in `requirements.txt` requires it.
+
 1. Talk to [@BotFather](https://t.me/BotFather) and create a bot to get a token.
-2. Copy `.env.example` to `.env` and fill in `BOT_TOKEN` (and `ADMIN_ID`).
-3. Install dependencies: `pip install -r requirements.txt`
-4. Run: `python bot.py`
+2. Clone this repository and enter it: `git clone https://github.com/aungzayyanaing/telegram-bot-starter.git`, then `cd telegram-bot-starter`.
+3. Copy `.env.example` to `.env` and fill in `BOT_TOKEN` (and `ADMIN_ID`).
+4. Install dependencies: `pip install -r requirements.txt`
+5. Run: `python bot.py`
 
 Get your own Telegram user ID from [@userinfobot](https://t.me/userinfobot) and put it in `ADMIN_ID`.
 
