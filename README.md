@@ -24,7 +24,7 @@ Get your own Telegram user ID from [@userinfobot](https://t.me/userinfobot) and 
 | Command | Who can use it | What it does |
 | --- | --- | --- |
 | `/start` | Anyone | Replies: "Hello &lt;your first name&gt;! I am a bot built with the Telegram Bot Starter template. Try /help to see what I can do." |
-| `/help` | Anyone | Lists the available commands. |
+| `/help` | Anyone | Lists `/start`, `/help`, `/feedback`, and `/broadcast`; it does not list `/cancel`. |
 | `/feedback` | Anyone | Starts a two-step conversation: the bot asks for your feedback, then forwards your next plain-text message to the admin if `ADMIN_ID` is set; otherwise it replies that your feedback has been recorded. There is no timeout: the conversation stays open until you send plain text or `/cancel`, so non-text messages and other commands do not end it. |
 | `/cancel` | Anyone, during `/feedback` | Ends the feedback conversation. |
 | `/broadcast <message>` | Admin only | Demo only: it does not send to any users. It replies "Broadcast ready to send to all users:" followed by the message. Without a message it replies "Usage: /broadcast &lt;message&gt;", and a non-admin gets "Sorry, only the admin can use /broadcast." |
