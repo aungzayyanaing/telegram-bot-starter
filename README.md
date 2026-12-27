@@ -57,6 +57,7 @@ Get your own Telegram user ID from [@userinfobot](https://t.me/userinfobot) and 
 - `bot.py` — all handlers and the entry point
 - `requirements.txt` — dependencies (`python-telegram-bot` 21.6 and `python-dotenv` 1.0.1, pinned)
 - `.env.example` — config template
+- `.gitignore` — keeps `.env` (your bot token) out of git
 
 ## License
 
