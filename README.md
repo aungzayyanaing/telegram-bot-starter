@@ -59,6 +59,7 @@ Get your own Telegram user ID from [@userinfobot](https://t.me/userinfobot) and 
 - `.env.example` — config template
 - `.gitignore` — keeps `.env` (your bot token) out of git
 
+- `LICENSE` - MIT license terms
 ## License
 
 MIT
